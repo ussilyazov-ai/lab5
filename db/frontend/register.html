@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Регистрация — Пекарня</title>
+  <link rel="stylesheet" href="assets/css/styles.css?v=2">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav">
+      <div class="logo"><a href="index.html">Пекарня</a></div>
+      <button class="hamburger" aria-label="Меню">☰</button>
+      <div class="nav-links">
+        <a href="index.html">Главная</a>
+        <a href="menu.html">Меню</a>
+        <a href="promotions.html">Акции</a>
+        <a href="order.html">Заказ</a>
+      </div>
+    </nav>
+  </header>
+  <main class="container" style="max-width:420px">
+    <h1 class="section-title">Регистрация</h1>
+    <form id="reg-form">
+      <label>Логин</label>
+      <input name="username" required>
+      <label>Пароль (мин. 8 символов, латиница + цифры)</label>
+      <input type="password" name="password" required>
+      <button class="btn" type="submit">Создать аккаунт</button>
+    </form>
+    <p class="muted">Уже есть аккаунт? <a href="login.html">Войдите</a></p>
+  </main>
+  <script src="assets/js/app.js?v=2"></script>
+  <script>
+    const form = document.querySelector('#reg-form');
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const body = { username: form.username.value.trim(), password: form.password.value.trim() };
+      const res = await fetch((() => { const idx = location.pathname.indexOf('/frontend/'); const base = idx>=0? location.pathname.slice(0,idx):''; return base + '/backend/api/auth_register.php'; })(), { method: 'POST', headers: { 'Content-Type': 'application/json' }, credentials: 'same-origin', body: JSON.stringify(body) });
+      const data = await res.json();
+      if (data.success) { alert('Аккаунт создан! Теперь войдите.'); location.href = 'login.html'; } else { alert(data.message || 'Ошибка регистрации'); }
+    });
+  </script>
+</body>
+</html>
+

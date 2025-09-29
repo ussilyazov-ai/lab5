@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Вход — Пекарня</title>
+  <link rel="stylesheet" href="assets/css/styles.css?v=5">
+  <script src="https://www.google.com/recaptcha/api.js" async defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav">
+      <div class="logo"><a href="index.html">Пекарня</a></div>
+      <button class="hamburger" aria-label="Меню">☰</button>
+      <div class="nav-links">
+        <a href="index.html">Главная</a>
+        <a href="menu.html">Меню</a>
+        <a href="promotions.html">Акции</a>
+        <a href="order.html">Заказ</a>
+      </div>
+    </nav>
+  </header>
+  <main class="container" style="max-width:420px">
+    <h1 class="section-title">Вход</h1>
+    <form id="login-form">
+      <label>Логин</label>
+      <input name="username" required>
+      <label>Пароль</label>
+      <input type="password" name="password" required>
+      <div class="g-recaptcha" data-sitekey="6LeIxAcTAAAAAJcZVRqyHh71UMIEGNQ_MXjiZKhI"></div>
+      <button class="btn" type="submit">Войти</button>
+    </form>
+    <p class="muted">Нет аккаунта? <a href="register.html">Зарегистрируйтесь</a></p>
+  </main>
+  <script src="assets/js/app.js?v=3"></script>
+  <script>
+    const form = document.querySelector('#login-form');
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const recaptchaResponse = grecaptcha.getResponse();
+      if (!recaptchaResponse) {
+        alert('Пожалуйста, пройдите проверку reCAPTCHA');
+        return;
+      }
+      const body = { username: form.username.value.trim(), password: form.password.value.trim(), recaptcha: recaptchaResponse };
+      const res = await fetch((() => { const idx = location.pathname.indexOf('/frontend/'); const base = idx>=0? location.pathname.slice(0,idx):''; return base + '/backend/api/auth_login.php'; })(), { method: 'POST', headers: { 'Content-Type': 'application/json' }, credentials: 'same-origin', body: JSON.stringify(body) });
+      const data = await res.json();
+      if (data.success) { try { localStorage.setItem('customer_username', body.username); } catch(e){}; location.href = 'index.html'; } else { alert(data.message || 'Ошибка входа'); grecaptcha.reset(); }
+    });
+  </script>
+</body>
+</html>
+

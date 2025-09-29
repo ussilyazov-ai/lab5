@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Пекарня — Заказ онлайн</title>
+  <link rel="stylesheet" href="assets/css/styles.css?v=2">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav">
+      <div class="logo"><a href="index.html">Пекарня</a></div>
+      <button class="hamburger" aria-label="Меню">☰</button>
+      <div class="nav-links">
+        <a href="index.html">Главная</a>
+        <a href="about.html">О нас</a>
+        <a href="menu.html">Меню</a>
+        <a href="promotions.html">Акции</a>
+        <a href="order.html">Заказ <span id="cart-badge" class="pill"></span></a>
+        <a href="login.html">Вход</a>
+        <a href="contacts.html">Контакты</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container">
+    <h1 class="section-title">Оформление заказа</h1>
+    <div class="grid cols-2">
+      <section>
+        <h3>Корзина</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Товар</th>
+              <th>Кол-во</th>
+              <th>Цена</th>
+              <th>Сумма</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="cart-table"></tbody>
+          <tfoot>
+            <tr>
+              <th colspan="3" style="text-align:right">Итого:</th>
+              <th><span id="order-total">0.00</span> ₽</th>
+              <th></th>
+            </tr>
+          </tfoot>
+        </table>
+      </section>
+      <section>
+        <h3>Данные получателя</h3>
+        <div class="row" style="justify-content:flex-start;margin:8px 0 12px">
+          <button class="btn subtle" type="button" id="fill-from-profile">Подставить из профиля</button>
+        </div>
+        <form id="order-form">
+          <div>
+            <label>Имя и фамилия</label>
+            <input name="name" required>
+          </div>
+          <div>
+            <label>Email</label>
+            <input type="email" name="email" required>
+          </div>
+          <div>
+            <label>Телефон</label>
+            <input name="phone" placeholder="+7 (___) ___-__-__" required>
+          </div>
+          <div>
+            <label>Способ получения</label>
+            <select name="delivery">
+              <option value="pickup">Самовывоз</option>
+              <option value="delivery">Доставка</option>
+            </select>
+          </div>
+          <div id="address-wrap">
+            <label>Адрес доставки</label>
+            <input name="address" placeholder="Город, улица, дом, квартира">
+          </div>
+          <button class="btn" type="submit">Подтвердить заказ</button>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">© 2025 Пекарня</div>
+  </footer>
+
+  <script src="assets/js/app.js?v=2"></script>
+</body>
+</html>
+
